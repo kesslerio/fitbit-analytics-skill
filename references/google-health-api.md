@@ -7,11 +7,11 @@ How this skill reads Fitbit data now that the Fitbit Web API is shut down.
 | Part | Source | State |
 |------|--------|-------|
 | Endpoints, request bodies, filters, field names, enums, limits | Google Health API v4 discovery document (`https://health.googleapis.com/$discovery/rest?version=v4`), read 2026-11-22 | Confirmed against the API definition |
-| Publishing setup that keeps a refresh token past 7 days | Live account spike | **Pending** |
+| Publishing setup that keeps a refresh token past 7 days | Live account, 2026-12-09 | External, In Production, unverified grants all three scopes; whether the token outlives 7 days is the day-8 row |
 | OAuth client type, token response fields, granular-consent behavior | Live account spike | **Pending** |
 | Heart-rate zone mapping and Active Zone Minutes credit, checked against the Google Health app | Live account spike | **Pending** |
 | Whether today's resting heart rate exists at 08:00 | Live account spike | **Pending** |
-| Refresh with the day-0 refresh token on day 8 or later | Live account spike | **Pending** |
+| Refresh with the day-0 refresh token on day 8 or later | Live account, login of 2026-12-09 in production | **Pending**: due on or after 2026-12-17 |
 
 The test fixtures in `tests/fixtures/google_health/` are synthetic. They copy the
 response shapes from the API definition and contain no real account data.
@@ -126,6 +126,24 @@ response also carried the day's logged activities and goals; use
 
 ## Spike findings
 
-Pending: filled in after the live-account spike (publishing branch reached,
-client type, token response fields, verified zone mapping and AZM credit,
-08:00 resting heart rate, and the day-8 refresh result).
+### Publishing (2026-12-09)
+
+- The project first ran in Testing status. Its logins expired after exactly 7
+  days, and the morning briefing failed until the owner logged in again.
+- The publishing branch reached is A of the migration plan: External, In
+  Production, unverified. Google showed "Google hasn't verified this app";
+  after continuing, the consent granted all three restricted `googlehealth.*`
+  scopes.
+- **Publish app** stayed disabled until the Branding page had a home page, a
+  privacy policy link and a terms of service link, with the links' domain added
+  under Authorised domains. SETUP.md lists the steps.
+- After publishing, the console shows "Your app requires verification" and a
+  100-user cap. Neither blocks a single-user project.
+- A login made in Testing keeps its 7-day expiry, so the owner logged in again
+  after publishing.
+
+### Still pending
+
+The day-8 refresh with the production login (due on or after 2026-12-17), the
+client type and token response fields, granular-consent behavior, the verified
+zone mapping and AZM credit, and the 08:00 resting heart rate.
