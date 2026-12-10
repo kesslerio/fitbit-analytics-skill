@@ -30,9 +30,19 @@ Use your personal Google account, not a work (Workspace) account.
      - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`
      - `https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly`
      - `https://www.googleapis.com/auth/googlehealth.sleep.readonly`
-   - Set the publishing status to **In Production**. In Testing status Google
-     expires the login every 7 days, and the briefing will ask you to log in again
-     weekly.
+   - Set the publishing status to **In Production** on the **Audience** page.
+     In Testing status Google expires the login every 7 days, and the briefing
+     will ask you to log in again weekly.
+   - **Publish app** stays disabled until the **Branding** page has an
+     application home page, a privacy policy link and a terms of service link.
+     Each link's domain must be listed under **Authorised domains**. For a
+     personal project, this repository's page and its `docs/PRIVACY.md` and
+     `docs/TERMS.md` work; add `github.com` as an authorised domain for them.
+   - Once published, the console shows "Your app requires verification" and a
+     100-user cap. A personal project does not need verification; the login
+     shows Google's unverified-app warning instead (see "Log in once" below).
+   - If you logged in while the app was still in Testing, log in again after
+     publishing. A login made in Testing keeps its 7-day expiry.
 4. Create an **OAuth client**: type *Web application* with the authorized
    redirect URI `https://www.google.com`. (A *Desktop* client also works; the
    login uses whatever redirect URI the client file names.)
