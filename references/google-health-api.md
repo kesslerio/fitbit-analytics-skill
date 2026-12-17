@@ -7,11 +7,11 @@ How this skill reads Fitbit data now that the Fitbit Web API is shut down.
 | Part | Source | State |
 |------|--------|-------|
 | Endpoints, request bodies, filters, field names, enums, limits | Google Health API v4 discovery document (`https://health.googleapis.com/$discovery/rest?version=v4`), read 2026-11-22 | Confirmed against the API definition |
-| Publishing setup that keeps a refresh token past 7 days | Live account, 2026-12-09 | External, In Production, unverified grants all three scopes; whether the token outlives 7 days is the day-8 row |
+| Publishing setup that keeps a refresh token past 7 days | Live account, 2026-12-09 | External, In Production, unverified grants all three scopes; the refresh token outlived 7 days |
 | OAuth client type, token response fields, granular-consent behavior | Live account spike | **Pending** |
 | Heart-rate zone mapping and Active Zone Minutes credit, checked against the Google Health app | Live account spike | **Pending** |
 | Whether today's resting heart rate exists at 08:00 | Live account spike | **Pending** |
-| Refresh with the day-0 refresh token on day 8 or later | Live account, login of 2026-12-09 in production | **Pending**: due on or after 2026-12-17 |
+| Refresh with the day-0 refresh token on day 8 or later | Live account, login of 2026-12-09 in production | **Confirmed** 2026-12-17: the 08:00 PST morning run succeeded 11 hours after the 7-day cutoff, with no re-login |
 
 The test fixtures in `tests/fixtures/google_health/` are synthetic. They copy the
 response shapes from the API definition and contain no real account data.
@@ -141,9 +141,12 @@ response also carried the day's logged activities and goals; use
   100-user cap. Neither blocks a single-user project.
 - A login made in Testing keeps its 7-day expiry, so the owner logged in again
   after publishing.
+- **Day-8 check (2026-12-17).** The production login of 2026-12-09
+  (`logged_in_at` 2026-12-10T04:49Z) refreshed normally on the 08:00 PST
+  morning run, 11 hours past the 7-day cutoff. The job exited 0 and
+  `logged_in_at` was unchanged, so the production refresh token outlives 7 days.
 
 ### Still pending
 
-The day-8 refresh with the production login (due on or after 2026-12-17), the
-client type and token response fields, granular-consent behavior, the verified
-zone mapping and AZM credit, and the 08:00 resting heart rate.
+The client type and token response fields, granular-consent behavior, the
+verified zone mapping and AZM credit, and the 08:00 resting heart rate.
